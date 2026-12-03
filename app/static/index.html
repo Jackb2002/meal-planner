@@ -3,25 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2f6b4f">
+  <meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b211e" media="(prefers-color-scheme: dark)">
   <title>Meal Planner</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23e8452c'/><circle cx='58' cy='56' r='22' fill='%23f6c445'/></svg>">
+  <link rel="preload" href="/static/fonts/BricolageGrotesque-normal-400_800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a href="#/" class="brand" id="brand">Meal Planner</a>
-    <nav class="tabs" id="tabs">
-      <a href="#/" data-tab="upcoming">Upcoming</a>
-      <a href="#/calendar" data-tab="calendar">Calendar</a>
-      <a href="#/recipes" data-tab="recipes">Recipes</a>
-      <a href="#/find" data-tab="find">Find new</a>
-      <a href="#/settings" data-tab="settings">Settings</a>
-    </nav>
-    <label class="who">
-      <span class="sr">Who's using this?</span>
-      <select id="user-select" aria-label="Current user"></select>
-    </label>
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="label muted" id="issue"></span>
+      <label class="who">
+        <span class="label muted hide-sm">Cooking as</span>
+        <select id="user-select" aria-label="Who's using this?"></select>
+      </label>
+    </div>
+    <div class="wordmark-row">
+      <a href="#/" class="wordmark display riso" id="brand">Meal Planner</a>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <a href="#/" data-tab="upcoming"><span class="ico" aria-hidden="true">◐</span>This week</a>
+        <a href="#/calendar" data-tab="calendar"><span class="ico" aria-hidden="true">▦</span>Calendar</a>
+        <a href="#/recipes" data-tab="recipes"><span class="ico" aria-hidden="true">❦</span>Recipes</a>
+        <a href="#/find" data-tab="find"><span class="ico" aria-hidden="true">✚</span>Find</a>
+        <a href="#/settings" data-tab="settings"><span class="ico" aria-hidden="true">✱</span>People</a>
+      </nav>
+    </div>
   </header>
   <main id="view" aria-live="polite"></main>
   <div id="toast" role="status"></div>
