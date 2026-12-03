@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6b4f">
+  <title>Meal Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" id="brand">Meal Planner</a>
+    <nav class="tabs" id="tabs">
+      <a href="#/" data-tab="upcoming">Upcoming</a>
+      <a href="#/calendar" data-tab="calendar">Calendar</a>
+      <a href="#/recipes" data-tab="recipes">Recipes</a>
+      <a href="#/find" data-tab="find">Find new</a>
+      <a href="#/settings" data-tab="settings">Settings</a>
+    </nav>
+    <label class="who">
+      <span class="sr">Who's using this?</span>
+      <select id="user-select" aria-label="Current user"></select>
+    </label>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <div id="toast" role="status"></div>
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

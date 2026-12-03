@@ -1,0 +1,19 @@
+services:
+  meal-planner:
+    build: .
+    image: meal-planner:latest
+    container_name: meal-planner
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # Listens on every interface of the host. To make it reachable only over
+      # Tailscale, put your machine's Tailscale IP in front, e.g.
+      # "100.101.102.103:8080:8080".
+      - "${MEALPLANNER_PORT:-8080}:8080"
+    volumes:
+      - meal-planner-data:/data
+
+volumes:
+  meal-planner-data:
