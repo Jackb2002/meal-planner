@@ -76,26 +76,9 @@ docker compose exec meal-planner python -c "import sqlite3; sqlite3.connect('/da
 docker compose cp meal-planner:/data/backup.db ./mealplanner-backup.db
 ```
 
-## How this was built (AI use)
+## How it was built
 
-I built this with an AI coding assistant (Claude, through Claude Code), and I want to be upfront about how that split worked.
-
-**What I did**
-
-- Decided what the app should do: a meal planner for my own household that runs on my home network, with ratings, per-person dislikes and recipe import, and no accounts or cloud services.
-- Wrote the requirements and steered the design, including the risograph "kitchen menu board" look for the UI redesign.
-- Reviewed the changes, ran it on my own setup and asked for fixes where things didn't work the way I wanted.
-- Made the calls on scope, dependencies and how it's deployed (one container, SQLite, Tailscale or LAN only).
-
-**What the AI did**
-
-- Wrote most of the code: the FastAPI backend, the SQLite schema, the recipe sources, the plain HTML/CSS/JS frontend and the API tests.
-- Suggested approaches I then accepted or changed, such as using recipe-scrapers and schema.org data for URL import, and self-hosting OFL-licensed fonts instead of loading them from Google.
-- Drafted docs, including most of this README.
-
-**Why I'm mentioning it**
-
-Using an AI assistant let me get a working, tested app for my household much faster than I would have on my own. I think it's more honest to say so than to present the code as if I'd typed every line. The decisions, testing and responsibility for what's here are mine.
+Built with Claude Code. I came up with the idea, set the requirements and design (including the risograph menu-board look), and tested it on my own network. Claude wrote most of the code, the tests and the docs from that.
 
 ## Development
 
